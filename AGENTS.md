@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project decisions
+- Use browser-native speech APIs and device-local storage for transaction capture and persistence, keeping the app credential-free and self-contained.
