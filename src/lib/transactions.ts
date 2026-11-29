@@ -266,7 +266,7 @@ function amountFromWords(text: string, language: SpeechLanguage): number | null 
   const dictionary = numberWords[language];
   const tokens = text
     .toLocaleLowerCase()
-    .replace(/[^\p{L}\s]/gu, " ")
+    .replace(/[.,!?;:।]/gu, "")
     .split(/\s+/u)
     .filter((token) => token in dictionary);
 
@@ -338,16 +338,16 @@ export function isTransaction(value: unknown): value is Transaction {
   if (typeof value !== "object" || value === null) return false;
   const transaction = value as Record<string, unknown>;
   return (
-    typeof transaction.id === "string" &&
-    typeof transaction.date === "string" &&
-    typeof transaction.createdAt === "number" &&
-    (transaction.type === "sale" ||
-      transaction.type === "purchase" ||
-      transaction.type === "expense") &&
-    typeof transaction.amount === "number" &&
-    Number.isFinite(transaction.amount) &&
-    transaction.amount > 0 &&
-    typeof transaction.description === "string"
+    typeof transaction["id"] === "string" &&
+    typeof transaction["date"] === "string" &&
+    typeof transaction["createdAt"] === "number" &&
+    (transaction["type"] === "sale" ||
+      transaction["type"] === "purchase" ||
+      transaction["type"] === "expense") &&
+    typeof transaction["amount"] === "number" &&
+    Number.isFinite(transaction["amount"]) &&
+    transaction["amount"] > 0 &&
+    typeof transaction["description"] === "string"
   );
 }
 

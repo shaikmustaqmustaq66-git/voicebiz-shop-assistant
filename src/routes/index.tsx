@@ -353,7 +353,7 @@ function Index() {
               <CalendarDays aria-hidden="true" />
               <span>{todayKey ? formatDateKey(todayKey) : "Today"}</span>
             </div>
-            <Button className="header-add-button" onClick={() => setManualOpen(true)}>
+            <Button className="header-add-button" title="Add transaction" onClick={() => setManualOpen(true)}>
               <Plus aria-hidden="true" />
               Add transaction
             </Button>
