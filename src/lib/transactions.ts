@@ -8,6 +8,7 @@ export const speechLanguages = [
 
 export type SpeechLanguage = (typeof speechLanguages)[number]["code"];
 export type TransactionType = "sale" | "purchase" | "expense";
+export const reportSpeechLanguage: SpeechLanguage = "hi";
 
 export type Transaction = {
   id: string;

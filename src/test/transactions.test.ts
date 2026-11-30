@@ -2,12 +2,17 @@ import { describe, expect, it } from "vitest";
 
 import {
   parseTransactionTranscript,
+  reportSpeechLanguage,
   speechLanguages,
   summarizeTransactions,
   type Transaction,
 } from "@/lib/transactions";
 
 describe("VoiceBiz transaction helpers", () => {
+  it("speaks daily reports in Hindi", () => {
+    expect(reportSpeechLanguage).toBe("hi");
+  });
+
   it("offers speech recognition for Telugu, Hindi, English, Tamil, and Kannada", () => {
     expect(speechLanguages.map(({ code, locale }) => [code, locale])).toEqual([
       ["te", "te-IN"],

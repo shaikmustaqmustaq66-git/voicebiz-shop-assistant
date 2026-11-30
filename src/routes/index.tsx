@@ -44,6 +44,7 @@ import {
   isSpeechLanguage,
   isTransaction,
   parseTransactionTranscript,
+  reportSpeechLanguage,
   speechLanguages,
   summarizeTransactions,
   type SpeechLanguage,
@@ -288,8 +289,9 @@ function Index() {
     }
 
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(buildDailyReportSpeech(language, totals));
-    utterance.lang = speechLanguages.find((item) => item.code === language)?.locale ?? "en-IN";
+    const utterance = new SpeechSynthesisUtterance(buildDailyReportSpeech(reportSpeechLanguage, totals));
+    utterance.lang =
+      speechLanguages.find((item) => item.code === reportSpeechLanguage)?.locale ?? "hi-IN";
     utterance.onstart = () => setReportSpeaking(true);
     utterance.onend = () => setReportSpeaking(false);
     utterance.onerror = () => {
@@ -494,7 +496,7 @@ function Index() {
 
             <Button className="report-speak-button" variant="secondary" onClick={speakDailyReport}>
               {reportSpeaking ? <Square aria-hidden="true" /> : <AudioLines aria-hidden="true" />}
-              {reportSpeaking ? "Stop report" : "Listen to today’s report"}
+              {reportSpeaking ? "Stop report" : "Listen to today’s report in Hindi"}
             </Button>
           </article>
         </section>
